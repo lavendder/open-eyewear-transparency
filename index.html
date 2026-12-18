@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>眼镜价格百科</title>
+  <meta name="description" content="选镜框和镜片，看懂系列差别、品牌公开价和同口径参数。">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/catalog.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-head wrap">
+    <a class="wordmark" href="./index.html">眼镜价格百科</a>
+    <button class="quiet-button" type="button" id="open-method" aria-haspopup="dialog">标准与依据 <span aria-hidden="true">ⓘ</span></button>
+  </header>
+  <main class="wrap">
+    <noscript><p class="context">请启用浏览器的 JavaScript，使用选配和参数对比。</p></noscript>
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">配眼镜前，先看懂你在选什么。</h1>
+      <p>选镜框和镜片，看看不同系列差在哪、哪些参数可以直接比、官方价格从哪里查。</p>
+      <a class="primary" href="#configure">开始选配 <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="config" id="configure" aria-labelledby="configure-title">
+      <h2 id="configure-title">选镜框和镜片</h2>
+      <div class="picker-grid">
+        <div class="picker">
+          <fieldset>
+            <legend>镜框</legend>
+            <div class="controls">
+              <label>品牌<select id="frame-brand"></select></label>
+              <label>材质<select id="frame-material" disabled></select></label>
+              <label>系列<select id="frame-series" disabled></select></label>
+            </div>
+          </fieldset>
+          <div id="frame-preview" aria-live="polite" hidden></div>
+        </div>
+        <div class="picker">
+          <fieldset>
+            <legend>镜片</legend>
+            <div class="controls">
+              <label>品牌<select id="lens-brand"></select></label>
+              <label>系列<select id="lens-series" disabled></select></label>
+              <label>折射率<select id="lens-index" disabled></select></label>
+            </div>
+          </fieldset>
+          <div id="lens-preview" aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="comparison" aria-labelledby="compare-title" hidden>
+      <h2 id="compare-title">看看同类产品有什么不同</h2>
+      <div class="compare-group" id="lens-comparison" hidden></div>
+      <div class="compare-group" id="frame-comparison" hidden></div>
+    </section>
+
+    <section class="case" aria-labelledby="case-title" id="price-case" hidden>
+      <h2 id="case-title">同样是 1.67，怎么理解价差？</h2>
+      <details>
+        <summary>看一个官网标价和门店报价的例子</summary>
+        <div id="price-example"></div>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">资料用于配镜前比较。价格和规格以对应型号、市场及公开条件为准。</footer>
+
+  <dialog id="method" aria-labelledby="method-title">
+    <div class="dialog-header">
+      <h2 id="method-title">标准与依据</h2>
+      <form method="dialog"><button class="quiet-button" type="submit" autofocus>关闭</button></form>
+    </div>
+    <p>品牌公开价以来源页面标注的型号、地区及计价条件为准。</p>
+    <p>只有两款以上有同口径的资料，参数才列出来。个别型号缺少同口径数据时标「暂不支持」。</p>
+    <p>适用标准和厂家资料列在各组对比详情里。具体产品的合格情况以对应型号的检测结果为准。</p>
+    <dl class="term-list">
+      <dt>折射率</dt><dd>同等度数和镜片尺寸下，折射率会影响镜片能做多薄。</dd>
+      <dt>阿贝数</dt><dd>描述材料色散。同一测量口径下，数值越高，通常越不容易看到彩边。</dd>
+      <dt>膜层</dt><dd>镜片表面的处理。减反光、耐磨和易清洁是不同的性能，分别看厂家资料。</dd>
+    </dl>
+  </dialog>
+</body>
+</html>
